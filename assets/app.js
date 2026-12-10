@@ -3,7 +3,6 @@
 const $ = id => document.getElementById(id);
 const view = $('view');
 const query = $('query');
-const total = $('total');
 const SITE_TITLE = 'PORTER Prototypen';
 
 const prototypes = (window.PROTOTYPES || []).map(p => ({
@@ -49,11 +48,7 @@ function renderGallery() {
     .filter(p => !q || `${p.title} ${p.description || ''}`.toLowerCase().includes(q))
     .sort((a, b) => latest(b).date.localeCompare(latest(a).date));
 
-  total.textContent = q
-    ? `${list.length} von ${prototypes.length}`
-    : `${prototypes.length} ${prototypes.length === 1 ? 'Prototyp' : 'Prototypen'}`;
-
-  const heading = el('h1', { text: 'Alle Prototypen' });
+  const heading = el('h1', { class: 'sr', text: 'Alle Prototypen' });
   let body;
   if (!list.length) {
     body = el('div', { class: 'empty' },
