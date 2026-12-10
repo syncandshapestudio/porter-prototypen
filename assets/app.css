@@ -71,7 +71,6 @@ body.in-detail .toolbar{display:none}
 .search svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--text-subtlest);stroke-width:1.8;stroke-linecap:round}
 .search input{flex:1;min-width:0;border:0;background:none;outline:none}
 .search input::placeholder{color:var(--text-subtlest)}
-.total{font-size:14px;color:var(--text-subtlest)}
 
 /* Buttons */
 .btn{
