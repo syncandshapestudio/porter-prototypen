@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de"><head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sortimentsauswahl · PORTER Home</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="products.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="project">
+    <div class="projectTitle"><b>Muster-Eigenheim</b><small>02.04.2026</small><small class="tag">DrfWE</small></div>
+    <nav class="modules" aria-label="Projektbereiche">
+      <button id="catalogTab" aria-current="page">Katalog</button>
+      <button id="samplingTab">Bemusterung</button>
+      <span>Protokoll</span>
+    </nav>
+  </header>
+  <main class="shell closed" id="shell">
+    <nav class="left" aria-label="Katalognavigation">
+      <button id="favs"><img src="por/heart.svg" alt="">Favoriten <small id="count">0</small></button>
+      <button id="all" class="category"><img src="por/categories.svg" alt="">Produktkategorien</button>
+      <div id="categories"></div>
+    </nav>
+    <div class="toolbar">
+      <label class="search"><img alt="" src="por/search.svg"><input type="search" id="query" placeholder="Suche" aria-label="Produkte suchen"></label>
+      <div class="contextControl" id="toolbarContext">
+        <button id="openSide" class="partnerBtn" aria-controls="sidebar" aria-expanded="false" aria-label="Standort auswählen">
+          <svg class="contextIcon" viewbox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+          <span class="contextLabel" id="contextLabel">Standort auswählen</span>
+        </button>
+        <span class="contextTooltip" id="contextTooltip" aria-hidden="true">Standort auswählen</span>
+      </div>
+    </div>
+    <section class="catalog" aria-labelledby="heading">
+      <div class="filters" id="filters"></div>
+      <div id="catalogLoader" hidden="" role="status"><b id="loadBrand" class="brandMark"></b><span id="loadName"></span></div>
+      <aside class="hint" id="hint" aria-labelledby="hintTitle" data-brand="">
+        <b id="bannerBrand" class="brandMark"></b><div><strong id="hintTitle">Grundsortiment</strong><p id="hintText">Durchsuchen Sie alle PORTER-Produkte oder wählen Sie einen Standort.</p></div>
+      </aside>
+      <div class="results"><h1 class="sr" id="heading">Böden</h1><div id="products"></div></div>
+    </section>
+    <aside class="sidebar" id="sidebar" aria-labelledby="sideTitle" hidden="">
+      <div class="sidehead"><strong id="sideTitle">Standort auswählen</strong><button id="closeSide" aria-label="Standortauswahl schließen">×</button></div>
+      <div id="sideContent">
+        <form id="find">
+          <label class="fieldlabel" for="bauort">Bauort eingeben <span aria-hidden="true">*</span></label>
+          <div class="locationSearchRow">
+            <input class="input" id="bauort" required="" pattern=".*\S.*" placeholder="PLZ oder Ort" value="97421 Schweinfurt" data-kwimpalastatus="dead">
+            <button type="submit" class="primary sideSearch" aria-label="Standort suchen" title="Standort suchen">
+              <svg viewbox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"></path></svg>
+            </button>
+          </div>
+        </form>
+        <p id="missingLocation" hidden="">Geben Sie eine PLZ oder einen Ort ein, um Partnerstandorte zu finden.</p>
+        <fieldset class="siteList" id="siteList"><legend class="sr">Standort für das Projekt</legend><div id="siteCards"></div></fieldset>
+        <div id="noSites" hidden="">
+          <p>Für diesen Bauort wurde kein Partnerstandort gefunden.</p>
+          <button id="exampleLocation">Beispielbauort Schweinfurt anzeigen</button>
+        </div>
+      </div>
+      <footer id="siteActions" hidden=""><button id="removePartner" class="outline">Standortauswahl aufheben</button></footer>
+    </aside>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <header><h2 id="dialogTitle"></h2><button id="closeDialog" aria-label="Dialog schließen">×</button></header>
+    <div id="dialogBody"></div><footer id="actions"></footer>
+  </dialog>
+  <div role="status" class="sr" id="status"></div>
+</body><grammarly-desktop-integration style="visibility: visible !important;"><template shadowrootmode="open"><style>
+      div.grammarly-desktop-integration {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+        -moz-user-select: none;
+        -webkit-user-select: none;
+        -ms-user-select:none;
+        user-select:none;
+      }
+
+      div.grammarly-desktop-integration:before {
+        content: attr(data-content);
+      }
+    </style><div aria-label="grammarly-integration" role="group" tabindex="-1" class="grammarly-desktop-integration" data-content='{"mode":"full","isActive":true,"isUserDisabled":false}'></div></template></grammarly-desktop-integration></html>
