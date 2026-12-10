@@ -53,7 +53,7 @@ function renderGallery() {
     ? `${list.length} von ${prototypes.length}`
     : `${prototypes.length} ${prototypes.length === 1 ? 'Prototyp' : 'Prototypen'}`;
 
-  const heading = el('h1', { text: 'Alle Prototypen' });
+  const heading = el('h1', { class: 'sr', text: 'Alle Prototypen' });
   let body;
   if (!list.length) {
     body = el('div', { class: 'empty' },

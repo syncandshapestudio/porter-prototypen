@@ -95,7 +95,6 @@ body.in-detail .toolbar{display:none}
 
 /* Übersicht */
 .gallery{padding:20px 24px 64px}
-.gallery h1{margin:0 0 20px;font-size:20px;line-height:24px;font-weight:600;color:var(--text-bold)}
 .grid{
   list-style:none;margin:0;padding:0;
   display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));
@@ -192,6 +191,7 @@ body.in-detail .toolbar{display:none}
   background:var(--fill-dark);color:#fff;font-size:14px;
   box-shadow:0 5px 15px #1f29373d;
 }
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .nojs{padding:24px;color:var(--text-subtle)}
 
 @media (max-width:860px){
