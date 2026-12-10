@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>PORTER Prototypen</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="assets/fonts/source-sans-3-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/source-sans-3-semibold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/app.css">
+  <script src="data/prototypes.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="#/" aria-label="PORTER Prototypen, zur Übersicht">
+      <span class="wordmark">PORTER</span>
+      <span class="section">Prototypen</span>
+    </a>
+  </header>
+  <div class="toolbar" id="toolbar">
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input type="search" id="query" placeholder="Suche" aria-label="Prototyp suchen" autocomplete="off">
+    </label>
+    <span class="total" id="total" aria-live="polite"></span>
+  </div>
+  <main id="view" tabindex="-1"></main>
+  <noscript><p class="nojs">Diese Seite braucht JavaScript, um die Prototypen anzuzeigen.</p></noscript>
+</body>
+</html>
