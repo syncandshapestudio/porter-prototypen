@@ -19,5 +19,14 @@ window.PROTOTYPES = [
     versions: [
       { id: 'v1', date: '2026-11-26', note: 'Erster Stand mit Katalog, Standortwahl und Favoriten.' }
     ]
+  },
+  {
+    slug: 'standortverwaltung',
+    title: 'Standortverwaltung',
+    thumb: 'prototypes/standortverwaltung/thumb.webp',
+    description: 'Konzept zur Verwaltung von Standorten: Standortdaten, Kontozuweisung und Absprung zum Sortiment des Standorts.',
+    versions: [
+      { id: 'v19', date: '2026-11-17', note: 'Standortverwaltung als Startscreen, Kontozuweisung als Tabelle mit Aktionsmenü.' }
+    ]
   }
 ];
