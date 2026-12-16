@@ -17,7 +17,8 @@ window.PROTOTYPES = [
     thumb: 'prototypes/partnersortiment/thumb.webp',
     description: 'Katalog mit Sortimentsauswahl nach Standort. Partner sehen ihr eigenes Sortiment samt Eigenmarken und Preisen.',
     versions: [
-      { id: 'v1', date: '2026-11-26', note: 'Erster Stand mit Katalog, Standortwahl und Favoriten.' }
+      { id: 'v1', date: '2026-11-26', note: 'Erster Stand mit Katalog, Standortwahl und Favoriten.' },
+      { id: 'v2', date: '2026-12-16', note: 'Direkter Einstieg im Grundsortiment, Partnerstandorte frei über die Seitenleiste wählbar, Terminanfrage beim Partner, Abgleich mit Figma.' }
     ]
   },
   {
