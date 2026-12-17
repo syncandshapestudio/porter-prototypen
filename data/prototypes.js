@@ -19,7 +19,7 @@ window.PROTOTYPES = [
     versions: [
       { id: 'v1', date: '2026-11-26', note: 'Erster Stand mit Katalog, Standortwahl und Favoriten.' },
       { id: 'v2', date: '2026-12-16', note: 'Direkter Einstieg im Grundsortiment, Partnerstandorte frei über die Seitenleiste wählbar, Terminanfrage beim Partner, Abgleich mit Figma.' },
-      { id: 'v3', date: '2026-12-17', note: 'Wie v2, aber mit Einstiegsauswahl: Angebot eines Partners ansehen oder Inspiration im Grundsortiment sammeln.' }
+      { id: 'v3', date: '2026-12-17', note: 'Wie v2, aber mit Einstiegsauswahl: Inspiration im Grundsortiment sammeln oder per PLZ direkt im Einstieg einen Partnerstandort wählen.' }
     ]
   },
   {

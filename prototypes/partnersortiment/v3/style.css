@@ -354,3 +354,7 @@ body,.left,.toolbar,.catalog,.project,dialog,.menu{background:#fff;color:var(--i
 .dlgClose img{width:20px;height:20px;display:block}
 .filters select{height:32px;padding:0 30px 0 12px;background-size:12px;background-position:right 11px center;max-width:none}
 .search input{font-size:14px}
+
+/* Variante C: Standortkarten im Einstieg wie in der Seitenleiste (Badge + Kalender), Kalender hier nur Symbol */
+.flowSites .siteService{margin-top:4px}
+.flowSites .siteInfo:hover{background:transparent}

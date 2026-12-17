@@ -1,9 +1,11 @@
 # PORTER Home · Partnersortiment (Prototyp)
 
 Klickbarer UX-Prototyp zu POR-15147, Stand 17.12.2026, Fassung mit Einstiegsauswahl.
-Zum Start wählt man zwischen „Angebot eines Partners ansehen“ (öffnet die Standortwahl) und
-„Inspiration sammeln“ (Grundsortiment ohne Preise). Danach ist alles wie in v2: Partnerstandorte
-werden über die Seitenleiste gewählt
+Zum Start wählt man zwischen „Angebot eines Partners ansehen“ und „Inspiration sammeln“
+(Grundsortiment ohne Preise). Beim Partnerangebot gibt man direkt im zentralen Bereich die PLZ des
+Bauorts ein und wählt einen der angezeigten Standorte (Variante C). Danach öffnet sich der Katalog
+des Standorts mit geschlossener Seitenleiste und Hinweisbanner. Ab dort ist alles wie in v2:
+Partnerstandorte werden über die Seitenleiste gewählt
 (Bauort, Standortkarten, Wechseln und Aufheben mit Rückfrage). Favoriten bleiben je Sortiment getrennt
 und zeigen ihre Herkunft. Über „Beratung anfragen“ und das Kalender-Symbol auf den Standortkarten
 lässt sich eine unverbindliche Terminanfrage durchspielen.
@@ -28,12 +30,14 @@ Lokal zum Beispiel: `python3 -m http.server 8000` im Ordner, dann http://localho
 ## Hinweise
 
 - Testdaten (Standort, Favoriten, Bauort, Einstieg erledigt) liegen im `localStorage` unter
-  `PORTER-Home-Sortimentseinstieg-v2-auswahl`, getrennt von v2. Im Projektmenü (☰) kommt man
+  `PORTER-Home-Sortimentseinstieg-v2-auswahl-C`, getrennt von v2. Im Projektmenü (☰) kommt man
   zurück zur Einstiegsauswahl, kann ein Beispiel laden und den Test zurücksetzen.
 - Die Terminanfrage ist eine Simulation: kein Versand, keine Speicherung von Kontaktdaten.
   Einen Versandfehler kann man unter „Demo-Einstellungen“ in der Übersicht auslösen.
-- Die Einstiegsauswahl wird über `<html data-einstieg="auswahl">` in `index.html` eingeschaltet.
-  Ohne das Attribut startet der Prototyp direkt im Katalog (wie v2). Variante C (Partnerwahl
-  direkt im Einstieg) ist im Code enthalten und nur über `#variante-c` erreichbar.
+- Gesteuert über `<html data-einstieg="auswahl" data-variante="C">` in `index.html`. Ohne
+  `data-variante` erscheint Variante B (Auswahl, danach Standortwahl in der Seitenleiste), ohne
+  beide Attribute startet der Prototyp direkt im Katalog (wie v2). Zum Vergleich ist Variante B
+  über `#variante-b` erreichbar.
+- Die PLZ ist im Prototyp vorbelegt, im echten Produkt muss sie eingegeben werden.
 - Produkte, Preise, Entfernungen und Partnerkontakte sind Beispieldaten. Die Logos von TWG, PRÜM
   und GHZ stammen aus einem Figma-Screenshot in einfacher Auflösung.

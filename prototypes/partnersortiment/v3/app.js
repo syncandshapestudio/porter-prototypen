@@ -25,9 +25,12 @@ const brandOf=s=>s===base?'PORTER':sites[s][0].split(' ')[0];
 const brandLogo=s=>{const b=brands[brandOf(s)];return `<img class="brandLogo" src="${b.logo}" alt="" style="width:${b.size[0]}px;height:${b.size[1]}px">`};
 // Einstieg: Standardmäßig startet der Prototyp direkt im Katalog mit dem Grundsortiment.
 // Mit <html data-einstieg="auswahl"> in index.html erscheint vorher die Einstiegsauswahl
-// Grundsortiment/Partnersortiment (Variante B). Variante C ist im Code enthalten, aber nur per #variante-c erreichbar.
+// Grundsortiment/Partnersortiment. Standard ist Variante B (Partnerwahl danach in der Seitenleiste),
+// mit data-variante="C" startet Variante C (PLZ und Partnerstandorte direkt im Einstieg).
+// Zum Vergleich lässt sich die jeweils andere Variante per #variante-b bzw. #variante-c aufrufen.
 const entryScreen=document.documentElement.dataset.einstieg==='auswahl';
-const mode=entryScreen&&location.hash==='#variante-c'?'C':variant;
+const startVariant=document.documentElement.dataset.variante==='C'?'C':variant;
+const mode=!entryScreen?variant:location.hash==='#variante-c'?'C':location.hash==='#variante-b'?'B':startVariant;
 // Eigene Testdaten je Einstieg, damit sich beide Fassungen auf derselben Domain nicht in die Quere kommen.
 const storage='PORTER-Home-Sortimentseinstieg-v2'+(entryScreen?'-auswahl':'')+(mode==='C'?'-C':'');
 const calc=(site,i)=>{
@@ -118,7 +121,7 @@ function partnerFlow(){
  }else if(entry.searched){
   result=`<p class="flowCount" role="status">${ids.length} Partnerstandorte in der Nähe von ${esc(entry.loc)}</p><div class="flowSites">${ids.map(i=>{
    const [name,km,vr]=sites[i],chosen=entry.pick===i;
-   return `<button class="location${chosen?' picked':''}" data-pick="${i}" aria-pressed="${chosen}" ${busy&&!chosen?'disabled':''}><span class="siteName">${name}${chosen?'<span aria-hidden="true">✓</span>':''}</span><small>${km} km entfernt</small>${vr?`<span class="vr">VR-Bemusterung ${img('calendar')}</span>`:''}${chosen?'<span class="flowLoading">Sortiment wird geladen …<span class="loader"></span></span>':''}</button>`;
+   return `<button class="location${chosen?' picked':''}" data-pick="${i}" aria-pressed="${chosen}" ${busy&&!chosen?'disabled':''}><span class="siteName">${name}${chosen?'<span aria-hidden="true">✓</span>':''}</span><small>${km} km entfernt</small><span class="siteService"><span class="vr${vr?'':' noVr'}">${vr?'VR-Bemusterung':'Produktberatung'}</span><span class="siteInfo" aria-hidden="true">${img('calendar')}</span></span>${chosen?'<span class="flowLoading">Sortiment wird geladen …<span class="loader"></span></span>':''}</button>`;
   }).join('')}</div><p class="flowNote">Nach der Auswahl sehen Sie die Produkte und Preise dieses Standorts. Den Standort können Sie im Katalog jederzeit wechseln.</p>`;
  }
  return `<div class="stage"><div class="welcome flow"><div>
@@ -386,7 +389,7 @@ const consult=initConsultation({
 });
 render();
 $('variant').textContent=mode==='C'?'Zu Variante B wechseln':'Zu Variante C wechseln';
-$('variantTag').textContent=!entryScreen?'Direkt im Katalog':mode==='C'?'Variante C':'Mit Einstiegsauswahl';
+$('variantTag').textContent=!entryScreen?'Direkt im Katalog':mode==='C'?'Einstieg mit Partnerwahl':'Mit Einstiegsauswahl';
 $('again').hidden=!entryScreen;
-$('variant').hidden=mode!=='C';
+$('variant').hidden=!entryScreen||mode===startVariant;
 window.addEventListener('hashchange',()=>location.reload());
